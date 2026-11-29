@@ -23,6 +23,7 @@ module.exports = {
 
     let medias = []
     let messages = args.get("messages").value.split(' ')
+    let count = 0
 
     for (message_url of messages) {
       let channel = await message.guild.channels.fetch(message_url.split('/')[5])
@@ -30,6 +31,7 @@ module.exports = {
 
       for (attachment of msg.attachments) {
         medias.push(attachment[1].url)
+        count++
         if (medias.length == 10){
           await message.channel.send(medias.join('\n'))
           medias = []
@@ -37,6 +39,7 @@ module.exports = {
       }
     }
     await message.channel.send(medias.join('\n'))
+    await message.channel.send(`${count} files.`)
     return await message.editReply({ content: "C'est bon.", ephemeral: true })
   }
 }
