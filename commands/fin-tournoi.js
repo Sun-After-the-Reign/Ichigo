@@ -148,7 +148,7 @@ async function computeImage(bot, tournament, qr) {
   }
 
   let matches = response3 ? response1.data.concat(...response3.data) : response1.data
-  let participants = response2.data.filter(p => p.attributes.final_rank <= 8 && p.attributes.final_rank != null).sort((a, b) => a.attributes.final_rank != b.attributes.final_rank ? a.attributes.final_rank - b.attributes.final_rank : a.attributes.name - b.attributes.name)
+  let participants = response2.data.filter(p => p.attributes.final_rank <= 8 && p.attributes.final_rank).sort((a, b) => a.attributes.final_rank != b.attributes.final_rank ? a.attributes.final_rank - b.attributes.final_rank : a.attributes.name - b.attributes.name)
 
   for (let player of participants) {
 
