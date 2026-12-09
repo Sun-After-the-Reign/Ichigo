@@ -46,6 +46,13 @@ module.exports = {
     },
     {
       type: "string",
+      name: "media5",
+      description: "le lien vers un média",
+      required: false,
+      autocomplete: false,
+    },
+    {
+      type: "string",
       name: "date",
       description: "la date à laquel programmer le message, format (DD/MM/YYYY-HH:mm:SS)",
       required: false,
@@ -64,6 +71,7 @@ module.exports = {
     if (args.get("media2")) medias.push({ attachment: args.get("media2").value })
     if (args.get("media3")) medias.push({ attachment: args.get("media3").value })
     if (args.get("media4")) medias.push({ attachment: args.get("media4").value })
+    if (args.get("media5")) medias.push({ attachment: args.get("media5").value })
 
     if (args.get("date")){     
       let datetime = new Date(args.get("date").value.split('-')[0].split('/')[2], args.get("date").value.split('-')[0].split('/')[1] - 1, args.get("date").value.split('-')[0].split('/')[0], args.get("date").value.split('-')[1].split(':')[0], args.get("date").value.split('-')[1].split(':')[1], args.get("date").value.split('-')[1].split(':')[2])
