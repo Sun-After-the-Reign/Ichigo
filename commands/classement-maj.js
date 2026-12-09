@@ -20,7 +20,7 @@ module.exports = {
     {
       type: "string",
       name: "community",
-      description: "Community to search infos",
+      description: "Community to search infos if adding tournament",
       required: false,
       autocomplete: true,
     },
