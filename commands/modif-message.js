@@ -50,6 +50,13 @@ module.exports = {
       required: false,
       autocomplete: false,
     },
+    {
+      type: "string",
+      name: "media5",
+      description: "le lien vers un média",
+      required: false,
+      autocomplete: false,
+    },
   ],
 
   async run(bot, message, args) {
@@ -63,6 +70,7 @@ module.exports = {
     if (args.get("media2")) medias.push({ attachment: args.get("media2").value })
     if (args.get("media3")) medias.push({ attachment: args.get("media3").value })
     if (args.get("media4")) medias.push({ attachment: args.get("media4").value })
+    if (args.get("media4")) medias.push({ attachment: args.get("media5").value })
       
     if (content != "none") message.channel.messages.fetch(args.get("id").value).then(ancien_message => ancien_message.edit({ content: content }))
     if (medias.length != 0){
