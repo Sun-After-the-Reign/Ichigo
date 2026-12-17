@@ -33,6 +33,7 @@ module.exports = {
     let taille_y = 3508    
 
     Canvas.GlobalFonts.registerFromPath('./medias/diploma/arial.ttf', 'Arial')
+    Canvas.GlobalFonts.registerFromPath('./medias/diploma/arialbd.ttf', 'Arial Bold')
 
     for (i of [1, 2, 3] ){
 
@@ -46,15 +47,15 @@ module.exports = {
 
       let date = new Date(tournament.dataValues.tournament_date)
 
-      let title = `${tournament.dataValues.tournament_name.replace(/[^A-Z]/g, '')} - TOP ${i}`
-      let description = `${date.getDate()}.${date.getMonth()+1}.${date.getFullYear()} ${date.getHours()}:${date.getMinutes()}\n` + `${tournament.dataValues.tournament_name.toUpperCase()} - SUN AFTER THE REIGN CUP ${tournament.dataValues.tournament_season}\n` + `${tournament.dataValues.tournament_ruleset} - ${tournament.dataValues.tournament_format}\n` + `${place.dataValues.place_name}, ${place.dataValues.place_city}\n`
+      let title = `${tournament.dataValues.tournament_name.replace(/[a-z\s]/g, "")} - TOP ${i}`
+      let description = [`${date.getDate()}.${date.getMonth()+1}.${date.getFullYear()} ${date.getHours()}:${date.getMinutes()}`, `${tournament.dataValues.tournament_name.toUpperCase()} - SUN AFTER THE REIGN CUP ${tournament.dataValues.tournament_season}`, `${tournament.dataValues.tournament_ruleset} - ${tournament.dataValues.tournament_format}`, `${place.dataValues.place_name}, ${place.dataValues.place_city}`]
 
       context.font = '200px Arial'
-      context.fillText(title, taille_x / 2, 530)
+      context.fillText(title, taille_x / 2, 672)
 
-      context.font = '54px Arial'
-      context.fillText(description, taille_x / 2, 740)
-
+      context.font = '54px Arial Bold'
+      for (index in description) context.fillText(description[index], taille_x / 2, 778 + (70 * index))
+  
       medias.push(new Discord.AttachmentBuilder(await canvas.encode('png'), { name: `${id.split("bbt")[1]}_${i}.png` }))
     }
     
