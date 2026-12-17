@@ -48,7 +48,7 @@ module.exports = {
       let date = new Date(tournament.dataValues.tournament_date * 1000)
 
       let title = `${tournament.dataValues.tournament_name.replace(/[a-z\s]/g, "")} - TOP ${i}`
-      let description = [`${date.getDate()}.${date.getMonth()+1}.${date.getFullYear()} ${date.getHours()}:${date.getMinutes()}`, `${tournament.dataValues.tournament_name.toUpperCase()} - SUN AFTER THE REIGN CUP ${tournament.dataValues.tournament_season}`, `${tournament.dataValues.tournament_ruleset} - ${tournament.dataValues.tournament_format}`, `${place.dataValues.place_name}, ${place.dataValues.place_city}`]
+      let description = [`${String(date.getDate()).padStart(2, '0')}.${String(date.getMonth()+1).padStart(2, '0')}.${date.getFullYear()} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`, `${tournament.dataValues.tournament_name.toUpperCase()} - SUN AFTER THE REIGN CUP ${tournament.dataValues.tournament_season}`, `${tournament.dataValues.tournament_ruleset} - ${tournament.dataValues.tournament_format}`, `${place.dataValues.place_name}, ${place.dataValues.place_city}`]
 
       context.font = '200px Arial'
       context.fillText(title, taille_x / 2, 674)
