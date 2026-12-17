@@ -38,7 +38,7 @@ module.exports = {
 
       let canvas = Canvas.createCanvas(taille_x, taille_y)
       let context = canvas.getContext('2d')
-      
+
       context.fillStyle = '#000000'
       context.textAlign = 'center';
 
@@ -47,7 +47,7 @@ module.exports = {
       let date = new Date(tournament.dataValues.tournament_date)
 
       let title = `${tournament.dataValues.tournament_name.replace(/[^A-Z]/g, '')} - TOP ${i}`
-      let description = `${date.getDate()}.${date.getMonths()+1}.${date.getFullYear()} ${date.getHours()}:${date.getMinutes()}\n` + `${tournament.dataValues.tournament_name.toUpperCase()} - SUN AFTER THE REIGN CUP ${tournament.dataValues.tournament_season}\n` + `${tournament.dataValues.tournament_ruleset} - ${tournament.dataValues.tournament_format}\n` + `${place.dataValues.place_name}, ${place.dataValues.place_city}\n`
+      let description = `${date.getDate()}.${date.getMonth()+1}.${date.getFullYear()} ${date.getHours()}:${date.getMinutes()}\n` + `${tournament.dataValues.tournament_name.toUpperCase()} - SUN AFTER THE REIGN CUP ${tournament.dataValues.tournament_season}\n` + `${tournament.dataValues.tournament_ruleset} - ${tournament.dataValues.tournament_format}\n` + `${place.dataValues.place_name}, ${place.dataValues.place_city}\n`
 
       context.font = '200px Arial'
       context.fillText(title, taille_x / 2, 530)
