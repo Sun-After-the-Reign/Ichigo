@@ -33,13 +33,14 @@ module.exports = {
     let taille_y = 3508    
 
     Canvas.GlobalFonts.registerFromPath('./medias/diploma/arial.ttf', 'Arial')
-    context.fillStyle = '#000000'
-    context.textAlign = 'center';
 
     for (i of [1, 2, 3] ){
 
       let canvas = Canvas.createCanvas(taille_x, taille_y)
       let context = canvas.getContext('2d')
+      
+      context.fillStyle = '#000000'
+      context.textAlign = 'center';
 
       try { context.drawImage(await Canvas.loadImage(`./medias/diploma/base.png`), 0, 0, taille_x, taille_y) } catch(err) {}
 
