@@ -46,7 +46,6 @@ module.exports = {
       try { context.drawImage(await Canvas.loadImage(`./medias/diploma/base.png`), 0, 0, taille_x, taille_y) } catch(err) {}
 
       let date = new Date(tournament.dataValues.tournament_date * 1000)
-      console.log(date)
 
       let title = `${tournament.dataValues.tournament_name.replace(/[a-z\s]/g, "")} - TOP ${i}`
       let description = [`${date.getDate()}.${date.getMonth()+1}.${date.getFullYear()} ${date.getHours()}:${date.getMinutes()}`, `${tournament.dataValues.tournament_name.toUpperCase()} - SUN AFTER THE REIGN CUP ${tournament.dataValues.tournament_season}`, `${tournament.dataValues.tournament_ruleset} - ${tournament.dataValues.tournament_format}`, `${place.dataValues.place_name}, ${place.dataValues.place_city}`]
