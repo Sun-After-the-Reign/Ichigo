@@ -45,7 +45,7 @@ module.exports = {
 
       try { context.drawImage(await Canvas.loadImage(`./medias/diploma/base.png`), 0, 0, taille_x, taille_y) } catch(err) {}
 
-      let date = new Date(tournament.dataValues.tournament_date/1000)
+      let date = new Date(tournament.dataValues.tournament_date/100)
       console.log(date)
 
       let title = `${tournament.dataValues.tournament_name.replace(/[a-z\s]/g, "")} - TOP ${i}`
